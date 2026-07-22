@@ -2,7 +2,7 @@
 
 面向公司全体员工的权限感知企业知识问答平台。项目使用 Pi Agent 作为问答编排运行时，使用 SAG 作为独立知识检索内核，并由自研控制面负责组织、部门、角色、知识空间、文档权限、引用校验、审计与评测。
 
-> 当前状态：第 1 周工程基线。仓库尚未宣称生产就绪，README 中的性能与质量数据将在真实评测完成后补充。
+> 当前状态：第 2 周 SAG 接入边界。仓库尚未宣称生产就绪，README 中的性能与质量数据将在真实评测完成后补充。
 
 ## Architecture
 
@@ -11,7 +11,7 @@
 - `packages/contracts`: 前后端共享的稳定接口类型
 - `database/migrations`: MySQL 迁移
 - `docs`: 架构、决策和验收记录
-- `compose.yaml`: 本地 MySQL、Redis、Keycloak、MinIO、Elasticsearch
+- `compose.yaml`: 本地 MySQL、Redis、Keycloak、MinIO、Elasticsearch、固定版本 SAG API
 
 SAG 以固定版本独立部署，应用只通过 `SAG_API_BASE_URL` 调用其 REST API，不 Fork 上游源码。
 
@@ -31,6 +31,8 @@ SAG 以固定版本独立部署，应用只通过 `SAG_API_BASE_URL` 调用其 R
 4. 启动应用：`pnpm dev`。
 
 API 默认地址为 `http://localhost:4000`，Web 默认地址为 `http://localhost:3000`。
+
+具体填写项见 [`docs/information-checklist.md`](docs/information-checklist.md)，SAG 固定版本、接口和 ACL 边界见 [`docs/sag-integration.md`](docs/sag-integration.md)。
 
 DeepSeek 默认模型为 `deepseek-v4-flash`。Pi Agent 通过内置 `deepseek` Provider 读取该模型，密钥仅通过运行环境注入。
 

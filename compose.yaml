@@ -99,8 +99,51 @@ services:
       retries: 30
       start_period: 30s
 
+  sag:
+    # SAG V2 API contract pinned for reproducible builds and adapter tests.
+    build:
+      context: "https://github.com/Zleap-AI/SAG.git#f655489a8cf9e8c8ebba35c9a6c3614bb51deae6:apps/api"
+      dockerfile: Dockerfile
+      args:
+        SAG_API_EXTRAS: ""
+    environment:
+      SAG_ENVIRONMENT: dev
+      SAG_DEBUG: "false"
+      SAG_SECRET_KEY: ${SAG_SECRET_KEY:-dev-insecure-secret-change-me-in-production-0123456789}
+      SAG_CORS_ORIGINS: ${WEB_ORIGIN:-http://localhost:3000}
+      SAG_ALLOW_REGISTRATION: "false"
+      SAG_DATABASE_URL: sqlite+aiosqlite:////data/sag.db
+      SAG_DATA_DIR: /data/engine
+      SAG_UPLOAD_DIR: /data/uploads
+      SAG_SAG_VECTOR_PROVIDER: lancedb
+      SAG_SAG_LANGUAGE: zh
+      SAG_LLM_PROVIDER: openai
+      SAG_LLM_BASE_URL: ${SAG_LLM_BASE_URL:-https://api.deepseek.com/v1}
+      SAG_LLM_API_KEY: ${LLM_API_KEY:-}
+      SAG_LLM_MODEL: ${LLM_MODEL:-deepseek-v4-flash}
+      SAG_EMBEDDING_BASE_URL: ${EMBEDDING_BASE_URL:-}
+      SAG_EMBEDDING_API_KEY: ${EMBEDDING_API_KEY:-}
+      SAG_EMBEDDING_MODEL: ${EMBEDDING_MODEL:-}
+      SAG_JOB_MAX_ATTEMPTS: "3"
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - sag-data:/data
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "python -c \"import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://localhost:8000/api/v1/system/ready').status==200 else 1)\""
+        ]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 40s
+    restart: unless-stopped
+
 volumes:
   mysql-data:
   redis-data:
   minio-data:
   elasticsearch-data:
+  sag-data:
