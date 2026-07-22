@@ -51,3 +51,31 @@ Docker Desktop cannot start its Linux engine on this machine because the install
 
 - Live SAG build, first-user registration, document indexing, and deletion cannot run until Docker Desktop's WSL backend is updated.
 - Live embedding and DeepSeek calls require local `.env` credentials; no secret is required for isolated contract tests.
+
+## 2026-07-22 — OIDC identity and pre-retrieval ACL
+
+### Implemented
+
+- Added pinned `jose` `6.2.4` JWT verification using the configured Keycloak issuer JWKS.
+- Access tokens must pass RS256 signature, issuer, audience, expiry, and subject validation.
+- Added the protected `POST /api/v1/agent/query` endpoint; request DTOs contain no authorization identifiers.
+- Added a transactional MySQL ACL snapshot repository for active user, organization, department, role, space, and ACL state.
+- Added application policy evaluation with organization isolation and `READ DENY` precedence.
+- Added stable synthetic Keycloak subject ids, API audience mapping, demo users, memberships, roles, spaces, and ACL seed data.
+- Changed MySQL initialization to execute the ordered migration directory.
+
+### Verified in isolation
+
+- Full workspace `pnpm check` passes; API tests pass: 19 tests across 7 files.
+- Real RSA-signed JWT verification succeeds through a test JWKS endpoint.
+- A correctly signed token with the wrong audience is rejected.
+- Missing Bearer tokens and unprovisioned users are rejected.
+- Public and matching department spaces are allowed.
+- User deny overrides role allow; cross-organization rows fail closed.
+- The query controller derives SAG source scope only from the verified subject and MySQL policy.
+- The compiled API starts, advertises `/api/v1/agent/query` in OpenAPI, and returns HTTP 401 without a Bearer token.
+
+### Live acceptance pending
+
+- Keycloak import, Authorization Code + PKCE login, audience claim, and MySQL ACL queries require live containers.
+- The database seed intentionally leaves `sag_source_id` empty until each knowledge space is provisioned in SAG.

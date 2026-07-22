@@ -33,7 +33,20 @@
       "webOrigins": ["http://localhost:3000"],
       "attributes": {
         "pkce.code.challenge.method": "S256"
-      }
+      },
+      "protocolMappers": [
+        {
+          "name": "enterprise-qa-api-audience",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "consentRequired": false,
+          "config": {
+            "included.client.audience": "enterprise-qa-api",
+            "access.token.claim": "true",
+            "id.token.claim": "false"
+          }
+        }
+      ]
     },
     {
       "clientId": "enterprise-qa-api",
@@ -44,6 +57,7 @@
   ],
   "users": [
     {
+      "id": "10000000-0000-4000-8000-000000000001",
       "username": "system.admin",
       "email": "system.admin@nova.demo",
       "firstName": "系统",
@@ -54,6 +68,7 @@
       "credentials": [{ "type": "password", "value": "DemoPass!2026", "temporary": false }]
     },
     {
+      "id": "10000000-0000-4000-8000-000000000002",
       "username": "knowledge.admin",
       "email": "knowledge.admin@nova.demo",
       "firstName": "知识",
@@ -64,6 +79,7 @@
       "credentials": [{ "type": "password", "value": "DemoPass!2026", "temporary": false }]
     },
     {
+      "id": "10000000-0000-4000-8000-000000000003",
       "username": "hr.employee",
       "email": "hr.employee@nova.demo",
       "firstName": "人力",
@@ -75,6 +91,7 @@
       "credentials": [{ "type": "password", "value": "DemoPass!2026", "temporary": false }]
     },
     {
+      "id": "10000000-0000-4000-8000-000000000004",
       "username": "finance.employee",
       "email": "finance.employee@nova.demo",
       "firstName": "财务",
@@ -86,6 +103,7 @@
       "credentials": [{ "type": "password", "value": "DemoPass!2026", "temporary": false }]
     },
     {
+      "id": "10000000-0000-4000-8000-000000000005",
       "username": "engineering.employee",
       "email": "engineering.employee@nova.demo",
       "firstName": "研发",
@@ -97,6 +115,7 @@
       "credentials": [{ "type": "password", "value": "DemoPass!2026", "temporary": false }]
     },
     {
+      "id": "10000000-0000-4000-8000-000000000006",
       "username": "auditor",
       "email": "auditor@nova.demo",
       "firstName": "安全",

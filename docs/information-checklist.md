@@ -19,7 +19,11 @@
 - `LLM_PROVIDER=deepseek`
 - `LLM_MODEL=deepseek-v4-flash`
 - `SAG_LLM_BASE_URL=https://api.deepseek.com/v1`
+- `OIDC_ISSUER=http://localhost:8080/realms/enterprise-qa`
+- `OIDC_AUDIENCE=enterprise-qa-api`
 - 本地 MySQL、Keycloak、MinIO 密码仅用于开发环境。
+
+本阶段新增的 OIDC/JWKS 和 MySQL ACL 不需要额外 API Key。Keycloak Realm 已包含 API Audience Mapper；只有改域名或 Realm 名称时才修改 `OIDC_ISSUER`。
 
 当前 SAG 配置会从模型自动识别向量维度，因此不需要填写维度；如果后续供应商强制要求，再把维度作为显式部署参数加入。
 

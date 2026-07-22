@@ -17,3 +17,6 @@ onlyBuiltDependencies:
 
 ignoredBuiltDependencies:
   - "@scarf/scarf"
+
+minimumReleaseAgeExclude:
+  - jose@6.2.4

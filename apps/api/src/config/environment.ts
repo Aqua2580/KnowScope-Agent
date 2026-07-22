@@ -11,6 +11,11 @@ const EnvironmentSchema = z
     LLM_MODEL: z.string().min(1).default("deepseek-v4-flash"),
     LLM_PROVIDER: z.string().min(1).default("deepseek"),
     NODE_ENV: z.enum(["development", "test", "production"]).default("development"),
+    OIDC_AUDIENCE: z.string().min(1).default("enterprise-qa-api"),
+    OIDC_ISSUER: z
+      .string()
+      .url()
+      .default("http://localhost:8080/realms/enterprise-qa"),
     SAG_API_BASE_URL: z.string().url().default("http://localhost:8000/api/v1"),
     SAG_API_TOKEN: z.string().default("replace-with-sag-jwt"),
     WEB_ORIGIN: z.string().url().default("http://localhost:3000"),

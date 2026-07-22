@@ -15,6 +15,8 @@ The platform is a single-company, multi-department enterprise knowledge Q&A syst
 7. The citation validator rejects references that were not returned in the current execution.
 8. The audit module records the decision path without storing secrets or raw provider credentials.
 
+The implemented identity and ACL rules are specified in [`security-model.md`](security-model.md).
+
 ## Trust boundaries
 
 - The browser never calls SAG, MySQL, Redis, MinIO, or Elasticsearch directly.
@@ -22,6 +24,7 @@ The platform is a single-company, multi-department enterprise knowledge Q&A syst
 - Model output is untrusted until citations and response shape are validated.
 - Uploaded document text is untrusted and must never override system or authorization instructions.
 - Keycloak authenticates identities; application authorization remains in the NestJS control plane.
+- Knowledge roles and department memberships are reloaded from MySQL for each scope resolution; token roles do not grant knowledge access by themselves.
 
 ## Deployment model
 
