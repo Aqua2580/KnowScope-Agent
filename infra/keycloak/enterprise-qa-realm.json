@@ -1,0 +1,110 @@
+{
+  "realm": "enterprise-qa",
+  "enabled": true,
+  "displayName": "Enterprise Knowledge Agent",
+  "registrationAllowed": false,
+  "resetPasswordAllowed": true,
+  "loginWithEmailAllowed": true,
+  "duplicateEmailsAllowed": false,
+  "roles": {
+    "realm": [
+      { "name": "system_admin", "description": "System administrator" },
+      { "name": "knowledge_admin", "description": "Knowledge administrator" },
+      { "name": "department_admin", "description": "Department administrator" },
+      { "name": "employee", "description": "Employee" },
+      { "name": "auditor", "description": "Auditor" }
+    ]
+  },
+  "groups": [
+    { "name": "hr" },
+    { "name": "finance" },
+    { "name": "engineering" },
+    { "name": "administration" }
+  ],
+  "clients": [
+    {
+      "clientId": "enterprise-qa-web",
+      "name": "Enterprise Knowledge Web",
+      "enabled": true,
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "redirectUris": ["http://localhost:3000/*"],
+      "webOrigins": ["http://localhost:3000"],
+      "attributes": {
+        "pkce.code.challenge.method": "S256"
+      }
+    },
+    {
+      "clientId": "enterprise-qa-api",
+      "name": "Enterprise Knowledge API",
+      "enabled": true,
+      "bearerOnly": true
+    }
+  ],
+  "users": [
+    {
+      "username": "system.admin",
+      "email": "system.admin@nova.demo",
+      "firstName": "系统",
+      "lastName": "管理员",
+      "enabled": true,
+      "emailVerified": true,
+      "realmRoles": ["system_admin"],
+      "credentials": [{ "type": "password", "value": "DemoPass!2026", "temporary": false }]
+    },
+    {
+      "username": "knowledge.admin",
+      "email": "knowledge.admin@nova.demo",
+      "firstName": "知识",
+      "lastName": "管理员",
+      "enabled": true,
+      "emailVerified": true,
+      "realmRoles": ["knowledge_admin"],
+      "credentials": [{ "type": "password", "value": "DemoPass!2026", "temporary": false }]
+    },
+    {
+      "username": "hr.employee",
+      "email": "hr.employee@nova.demo",
+      "firstName": "人力",
+      "lastName": "员工",
+      "enabled": true,
+      "emailVerified": true,
+      "groups": ["/hr"],
+      "realmRoles": ["employee"],
+      "credentials": [{ "type": "password", "value": "DemoPass!2026", "temporary": false }]
+    },
+    {
+      "username": "finance.employee",
+      "email": "finance.employee@nova.demo",
+      "firstName": "财务",
+      "lastName": "员工",
+      "enabled": true,
+      "emailVerified": true,
+      "groups": ["/finance"],
+      "realmRoles": ["employee"],
+      "credentials": [{ "type": "password", "value": "DemoPass!2026", "temporary": false }]
+    },
+    {
+      "username": "engineering.employee",
+      "email": "engineering.employee@nova.demo",
+      "firstName": "研发",
+      "lastName": "员工",
+      "enabled": true,
+      "emailVerified": true,
+      "groups": ["/engineering"],
+      "realmRoles": ["employee"],
+      "credentials": [{ "type": "password", "value": "DemoPass!2026", "temporary": false }]
+    },
+    {
+      "username": "auditor",
+      "email": "auditor@nova.demo",
+      "firstName": "安全",
+      "lastName": "审计员",
+      "enabled": true,
+      "emailVerified": true,
+      "realmRoles": ["auditor"],
+      "credentials": [{ "type": "password", "value": "DemoPass!2026", "temporary": false }]
+    }
+  ]
+}

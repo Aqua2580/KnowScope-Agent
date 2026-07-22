@@ -1,0 +1,32 @@
+# dependencies
+node_modules/
+.pnpm-store/
+
+# builds and coverage
+.next/
+dist/
+coverage/
+*.tsbuildinfo
+
+# local configuration and secrets
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# generated and runtime data
+.data/
+.zleap/
+uploads/
+logs/
+tmp/
+
+# editor and operating system files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# package logs
+npm-debug.log*
+pnpm-debug.log*
