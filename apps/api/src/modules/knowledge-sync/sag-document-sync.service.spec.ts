@@ -38,6 +38,7 @@ function document(overrides: Partial<SagDocument> = {}): SagDocument {
 
 function setup(existingDocuments: SagDocument[] = []) {
   const client = {
+    deleteDocument: vi.fn(),
     getDocument: vi.fn(),
     ingestText: vi.fn(),
     listDocuments: vi.fn().mockResolvedValue(existingDocuments),
@@ -45,7 +46,7 @@ function setup(existingDocuments: SagDocument[] = []) {
   const repository = {
     markFailed: vi.fn(),
     markReady: vi.fn(),
-    markRemoteAccepted: vi.fn(),
+    markRemoteAccepted: vi.fn().mockResolvedValue(true),
     scheduleStatusPoll: vi.fn(),
   } satisfies DocumentSyncRepository;
   return { client, repository, service: new SagDocumentSyncService(client, repository) };
@@ -93,5 +94,17 @@ describe("SagDocumentSyncService", () => {
       "embedding endpoint rejected the request",
     );
     expect(repository.markReady).not.toHaveBeenCalled();
+  });
+
+  it("removes a remote document when the local document was archived during ingest", async () => {
+    const accepted = document({ status: "extracting" });
+    const { client, repository, service } = setup();
+    vi.mocked(client.ingestText).mockResolvedValue(accepted);
+    vi.mocked(repository.markRemoteAccepted).mockResolvedValue(false);
+
+    await service.process(event);
+
+    expect(client.deleteDocument).toHaveBeenCalledWith(event.sourceId, accepted.id, undefined);
+    expect(repository.scheduleStatusPoll).not.toHaveBeenCalled();
   });
 });

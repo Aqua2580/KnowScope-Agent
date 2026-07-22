@@ -174,4 +174,15 @@ describe("SagClient", () => {
       ServiceUnavailableException,
     );
   });
+
+  it("converts aborts into a safe timeout error", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockRejectedValue(Object.assign(new Error("internal socket detail"), { name: "TimeoutError" })),
+    );
+
+    await expect(new SagClient(config()).listDocuments("source-hr")).rejects.toThrow(
+      "SAG request timed out",
+    );
+  });
 });

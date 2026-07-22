@@ -1,0 +1,42 @@
+{
+  "dataset": "knowscope-synthetic-v1",
+  "syntheticOnly": true,
+  "documents": [
+    {
+      "spaceCode": "company-public",
+      "title": "员工服务指南",
+      "classification": "PUBLIC",
+      "file": "company-public/employee-service-guide.md"
+    },
+    {
+      "spaceCode": "company-public",
+      "title": "差旅与报销制度",
+      "classification": "PUBLIC",
+      "file": "company-public/travel-and-reimbursement-policy.md"
+    },
+    {
+      "spaceCode": "hr-private",
+      "title": "人力绩效校准手册",
+      "classification": "CONFIDENTIAL",
+      "file": "hr-private/performance-calibration-handbook.md"
+    },
+    {
+      "spaceCode": "finance-private",
+      "title": "财务月结与发票复核规范",
+      "classification": "CONFIDENTIAL",
+      "file": "finance-private/month-end-and-invoice-control.md"
+    },
+    {
+      "spaceCode": "engineering-private",
+      "title": "研发发布与回滚规范",
+      "classification": "INTERNAL",
+      "file": "engineering-private/release-and-rollback-standard.md"
+    },
+    {
+      "spaceCode": "administration-private",
+      "title": "行政访客与供应商入场规范",
+      "classification": "INTERNAL",
+      "file": "administration-private/visitor-and-supplier-access.md"
+    }
+  ]
+}

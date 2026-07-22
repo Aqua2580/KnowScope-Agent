@@ -24,5 +24,7 @@ jobs:
           node-version: 24
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      - run: pnpm security:scan
+      - run: pnpm eval:smoke
       - run: pnpm check
       - run: docker compose config

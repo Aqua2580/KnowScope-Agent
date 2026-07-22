@@ -10,9 +10,14 @@
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "lint": "tsc -p tsconfig.json --noEmit",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "eval:smoke": "tsx src/evaluation/score-cli.ts",
+    "eval:seed": "tsx src/evaluation/seed-knowledge.ts",
+    "eval:score": "tsx src/evaluation/score-cli.ts --mode LIVE --results ../../evals/results/live-results.jsonl --out ../../evals/reports/live-report",
+    "eval:collect": "tsx src/evaluation/collect-live.ts"
   },
   "dependencies": {
+    "@aws-sdk/client-s3": "3.1048.0",
     "@earendil-works/pi-coding-agent": "0.80.10",
     "@enterprise-qa/contracts": "workspace:*",
     "@nestjs/common": "11.1.28",

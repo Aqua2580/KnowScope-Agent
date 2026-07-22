@@ -13,7 +13,7 @@ export interface DocumentSyncEvent {
 }
 
 export interface DocumentSyncRepository {
-  markRemoteAccepted(event: DocumentSyncEvent, sagDocumentId: string): Promise<void>;
+  markRemoteAccepted(event: DocumentSyncEvent, sagDocumentId: string): Promise<boolean>;
   markReady(event: DocumentSyncEvent, sagDocumentId: string): Promise<void>;
   markFailed(event: DocumentSyncEvent, reason: string): Promise<void>;
   scheduleStatusPoll(event: DocumentSyncEvent, sagDocumentId: string): Promise<void>;
@@ -60,7 +60,11 @@ export class SagDocumentSyncService {
           text: event.text,
           title: remoteTitle,
         }));
-      await this.repository.markRemoteAccepted(event, document.id);
+      const accepted = await this.repository.markRemoteAccepted(event, document.id);
+      if (!accepted) {
+        await this.sagClient.deleteDocument(event.sourceId, document.id, signal);
+        return;
+      }
     }
 
     await this.persistStatus(event, document);

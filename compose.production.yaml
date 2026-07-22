@@ -1,0 +1,80 @@
+name: knowscope-agent
+
+services:
+  mysql:
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?MYSQL_ROOT_PASSWORD is required}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?MYSQL_PASSWORD is required}
+      KEYCLOAK_DB_PASSWORD: ${KEYCLOAK_DB_PASSWORD:?KEYCLOAK_DB_PASSWORD is required}
+
+  keycloak:
+    environment:
+      KC_DB_PASSWORD: ${KEYCLOAK_DB_PASSWORD:?KEYCLOAK_DB_PASSWORD is required}
+      KEYCLOAK_ADMIN_PASSWORD: ${KEYCLOAK_ADMIN_PASSWORD:?KEYCLOAK_ADMIN_PASSWORD is required}
+
+  minio:
+    environment:
+      MINIO_ROOT_USER: ${S3_ACCESS_KEY:?S3_ACCESS_KEY is required}
+      MINIO_ROOT_PASSWORD: ${S3_SECRET_KEY:?S3_SECRET_KEY is required}
+
+  sag:
+    environment:
+      SAG_ENVIRONMENT: prod
+      SAG_DEBUG: "false"
+      SAG_SECRET_KEY: ${SAG_SECRET_KEY:?SAG_SECRET_KEY is required}
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+    environment:
+      NODE_ENV: production
+      API_HOST: 0.0.0.0
+      API_PORT: 4000
+      AGENT_RUN_TIMEOUT_MS: ${AGENT_RUN_TIMEOUT_MS:-60000}
+      DATABASE_URL: ${DATABASE_URL:?DATABASE_URL is required}
+      HEALTHCHECK_TIMEOUT_MS: ${HEALTHCHECK_TIMEOUT_MS:-2000}
+      KNOWLEDGE_SYNC_INTERVAL_MS: ${KNOWLEDGE_SYNC_INTERVAL_MS:-5000}
+      KNOWLEDGE_SYNC_WORKER_ENABLED: ${KNOWLEDGE_SYNC_WORKER_ENABLED:-true}
+      LLM_API_KEY: ${LLM_API_KEY:?LLM_API_KEY is required}
+      LLM_MODEL: ${LLM_MODEL:-deepseek-v4-flash}
+      LLM_PROVIDER: ${LLM_PROVIDER:-deepseek}
+      OIDC_AUDIENCE: ${OIDC_AUDIENCE:-enterprise-qa-api}
+      OIDC_ISSUER: ${OIDC_ISSUER:?OIDC_ISSUER is required}
+      S3_ACCESS_KEY: ${S3_ACCESS_KEY:?S3_ACCESS_KEY is required}
+      S3_BUCKET: ${S3_BUCKET:-enterprise-qa-documents}
+      S3_ENDPOINT: http://minio:9000
+      S3_REGION: ${S3_REGION:-us-east-1}
+      S3_SECRET_KEY: ${S3_SECRET_KEY:?S3_SECRET_KEY is required}
+      SAG_API_BASE_URL: http://sag:8000/api/v1
+      SAG_API_TOKEN: ${SAG_API_TOKEN:?SAG_API_TOKEN is required}
+      SAG_REQUEST_TIMEOUT_MS: ${SAG_REQUEST_TIMEOUT_MS:-15000}
+      WEB_ORIGIN: ${WEB_APP_URL:?WEB_APP_URL is required}
+    depends_on:
+      mysql:
+        condition: service_healthy
+      minio:
+        condition: service_healthy
+      sag:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${API_PORT:-4000}:4000"
+    restart: unless-stopped
+
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile.web
+    environment:
+      NODE_ENV: production
+      API_BASE_URL: http://api:4000
+      OIDC_AUDIENCE: ${OIDC_AUDIENCE:-enterprise-qa-api}
+      OIDC_CLIENT_ID: ${OIDC_CLIENT_ID:-enterprise-qa-web}
+      OIDC_ISSUER: ${OIDC_ISSUER:?OIDC_ISSUER is required}
+      WEB_APP_URL: ${WEB_APP_URL:?WEB_APP_URL is required}
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${WEB_PORT:-3000}:3000"
+    restart: unless-stopped

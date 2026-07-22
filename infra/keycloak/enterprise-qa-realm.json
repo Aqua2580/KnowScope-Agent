@@ -1,7 +1,7 @@
 {
   "realm": "enterprise-qa",
   "enabled": true,
-  "displayName": "Enterprise Knowledge Agent",
+  "displayName": "KnowScope Agent",
   "registrationAllowed": false,
   "resetPasswordAllowed": true,
   "loginWithEmailAllowed": true,
@@ -32,7 +32,8 @@
       "redirectUris": ["http://localhost:3000/*"],
       "webOrigins": ["http://localhost:3000"],
       "attributes": {
-        "pkce.code.challenge.method": "S256"
+        "pkce.code.challenge.method": "S256",
+        "post.logout.redirect.uris": "http://localhost:3000/*"
       },
       "protocolMappers": [
         {
@@ -123,6 +124,18 @@
       "enabled": true,
       "emailVerified": true,
       "realmRoles": ["auditor"],
+      "credentials": [{ "type": "password", "value": "DemoPass!2026", "temporary": false }]
+    },
+    {
+      "id": "10000000-0000-4000-8000-000000000007",
+      "username": "administration.employee",
+      "email": "administration.employee@nova.demo",
+      "firstName": "行政",
+      "lastName": "员工",
+      "enabled": true,
+      "emailVerified": true,
+      "groups": ["/administration"],
+      "realmRoles": ["employee"],
       "credentials": [{ "type": "password", "value": "DemoPass!2026", "temporary": false }]
     }
   ]

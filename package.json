@@ -1,8 +1,8 @@
 {
-  "name": "enterprise-knowledge-agent",
+  "name": "knowscope-agent",
   "version": "0.1.0",
   "private": true,
-  "description": "Permission-aware enterprise knowledge Q&A platform powered by Pi Agent and SAG.",
+  "description": "KnowScope Agent: permission-aware enterprise knowledge Q&A powered by Pi Agent and SAG.",
   "license": "MIT",
   "packageManager": "pnpm@11.9.0",
   "engines": {
@@ -17,7 +17,12 @@
     "check": "pnpm lint && pnpm typecheck && pnpm test && pnpm build",
     "infra:up": "docker compose up -d",
     "infra:down": "docker compose down",
-    "infra:status": "docker compose ps"
+    "infra:status": "docker compose ps",
+    "eval:smoke": "pnpm --filter @enterprise-qa/api eval:smoke",
+    "eval:seed": "pnpm --filter @enterprise-qa/api eval:seed",
+    "eval:collect": "pnpm --filter @enterprise-qa/api eval:collect",
+    "eval:score": "pnpm --filter @enterprise-qa/api eval:score",
+    "security:scan": "node scripts/security-scan.mjs"
   },
   "devDependencies": {
     "@types/node": "^24.0.0",

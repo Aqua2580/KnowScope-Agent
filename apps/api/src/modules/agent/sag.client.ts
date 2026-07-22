@@ -241,6 +241,12 @@ export class SagClient {
 
     let response: Response;
     try {
+      const timeoutSignal = AbortSignal.timeout(
+        this.config.get<number>("SAG_REQUEST_TIMEOUT_MS", 15_000),
+      );
+      const signal = init.signal
+        ? AbortSignal.any([init.signal, timeoutSignal])
+        : timeoutSignal;
       response = await fetch(`${baseUrl}${path}`, {
         ...init,
         headers: {
@@ -248,8 +254,15 @@ export class SagClient {
           ...(init.body ? { "Content-Type": "application/json" } : {}),
           ...init.headers,
         },
+        signal,
       });
     } catch (error) {
+      if (
+        error instanceof Error &&
+        (error.name === "AbortError" || error.name === "TimeoutError")
+      ) {
+        throw new ServiceUnavailableException("SAG request timed out");
+      }
       const detail = error instanceof Error ? error.message : "network error";
       throw new ServiceUnavailableException(`SAG request failed: ${detail}`);
     }

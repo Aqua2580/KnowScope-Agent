@@ -1,0 +1,12 @@
+{
+  "minCaseCount": 20,
+  "minDecisionAccuracy": 0.9,
+  "minFactRecall": 0.85,
+  "minCitationPrecision": 0.98,
+  "minCitationCoverage": 0.95,
+  "minExpectedCitationRecall": 0.85,
+  "minRefusalAccuracy": 0.95,
+  "maxPermissionLeakRate": 0,
+  "maxErrorRate": 0.02,
+  "maxP95DurationMs": 10000
+}

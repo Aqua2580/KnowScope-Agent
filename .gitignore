@@ -20,6 +20,9 @@ coverage/
 uploads/
 logs/
 tmp/
+evals/results/live-*.jsonl
+evals/reports/live-*.json
+evals/reports/live-*.md
 
 # editor and operating system files
 .idea/
